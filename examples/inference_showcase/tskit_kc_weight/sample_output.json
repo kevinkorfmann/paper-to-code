@@ -1,0 +1,14 @@
+{
+  "0.0": {
+    "same_split_older_root": 0.0,
+    "different_split_same_ages": 2.0
+  },
+  "0.1": {
+    "same_split_older_root": 2.545584,
+    "different_split_same_ages": 2.0
+  },
+  "1.0": {
+    "same_split_older_root": 25.455844,
+    "different_split_same_ages": 2.0
+  }
+}
