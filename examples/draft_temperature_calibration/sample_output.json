@@ -1,0 +1,78 @@
+{
+  "target_sharper": [
+    {
+      "draft_temperature": 0.25,
+      "accept": 0.88545,
+      "emitted": [
+        0.7,
+        0.2,
+        0.1
+      ]
+    },
+    {
+      "draft_temperature": 0.5,
+      "accept": 0.918026,
+      "emitted": [
+        0.7,
+        0.2,
+        0.1
+      ]
+    },
+    {
+      "draft_temperature": 1.0,
+      "accept": 0.78,
+      "emitted": [
+        0.7,
+        0.2,
+        0.1
+      ]
+    },
+    {
+      "draft_temperature": 2.0,
+      "accept": 0.706175,
+      "emitted": [
+        0.7,
+        0.2,
+        0.1
+      ]
+    }
+  ],
+  "target_flatter": [
+    {
+      "draft_temperature": 0.25,
+      "accept": 0.487031,
+      "emitted": [
+        0.48,
+        0.32,
+        0.2
+      ]
+    },
+    {
+      "draft_temperature": 0.5,
+      "accept": 0.572593,
+      "emitted": [
+        0.48,
+        0.32,
+        0.2
+      ]
+    },
+    {
+      "draft_temperature": 1.0,
+      "accept": 0.78,
+      "emitted": [
+        0.48,
+        0.32,
+        0.2
+      ]
+    },
+    {
+      "draft_temperature": 2.0,
+      "accept": 0.957121,
+      "emitted": [
+        0.48,
+        0.32,
+        0.2
+      ]
+    }
+  ]
+}
