@@ -1,0 +1,2 @@
+flip: mean_alleles=1.99414 H=0.39672 exact_H=0.39878 SE=0.00244
+new: mean_alleles=6.58838 H=0.63320 exact_H=0.62888 SE=0.00386

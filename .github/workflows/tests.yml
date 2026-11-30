@@ -141,6 +141,7 @@ jobs:
       - name: Run SLiM integration and analytical checks
         run: |
           slim -v
+          python examples/slimulations/allele_model_diversity/check.py
           python -m unittest examples.slimulations.admixture_ld.test_demo -v
           python -m examples.slimulations.admixture_ld.demo --check-sample
           python -m unittest examples.slimulations.migration_graph.test_demo -v
