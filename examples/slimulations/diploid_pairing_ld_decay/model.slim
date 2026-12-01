@@ -1,0 +1,31 @@
+initialize() {
+    initializeMutationRate(0.0);
+    initializeMutationType("m1", 0.5, "f", 0.0);
+    initializeMutationType("m2", 0.5, "f", 0.0);
+    m1.convertToSubstitution = F;
+    m2.convertToSubstitution = F;
+    initializeGenomicElementType("g1", c(m1, m2), c(1.0, 1.0));
+    initializeGenomicElement(g1, 0, 1);
+    initializeRecombinationRate(RATE);
+}
+1 late() {
+    for (i in seqLen(REPS)) {
+        p = sim.addSubpop(i + 1, N);
+        // Equal numbers of coupling-phase AB and ab haplotypes.
+        g = p.genomes[seq(0, 2 * N - 2, by=2)];
+        if (RANDOM_PAIRING)
+            g = sample(p.genomes, N);
+        g.addNewDrawnMutation(m1, 0);
+        g.addNewDrawnMutation(m2, 1);
+    }
+}
+1:5 late() {
+    for (p in sim.subpopulations) {
+        a = p.genomes.countOfMutationsOfType(m1);
+        b = p.genomes.countOfMutationsOfType(m2);
+        catn("LD " + (sim.cycle - 1) + " " + sum(a) + " "
+             + sum(b) + " " + sum(a*b));
+    }
+    if (sim.cycle == 5)
+        sim.simulationFinished();
+}
