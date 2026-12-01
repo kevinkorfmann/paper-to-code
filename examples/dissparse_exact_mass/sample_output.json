@@ -1,0 +1,32 @@
+{
+  "peaky": {
+    "dense": 0.91,
+    "top_k_3": {
+      "tokens": 3,
+      "retained_mass": 0.96,
+      "absolute_error": 0.037917,
+      "scalar_error_bound": 0.04
+    },
+    "top_p_0.9": {
+      "tokens": 1,
+      "retained_mass": 0.91,
+      "absolute_error": 0.09,
+      "scalar_error_bound": 0.09
+    }
+  },
+  "diffuse": {
+    "dense": 0.375,
+    "top_k_3": {
+      "tokens": 3,
+      "retained_mass": 0.375,
+      "absolute_error": 0.625,
+      "scalar_error_bound": 0.625
+    },
+    "top_p_0.9": {
+      "tokens": 8,
+      "retained_mass": 1.0,
+      "absolute_error": 0.0,
+      "scalar_error_bound": 0.0
+    }
+  }
+}
