@@ -1,0 +1,78 @@
+{
+  "diploids": 400,
+  "replicates_per_cell": 1024,
+  "rows": [
+    {
+      "p": 0.1,
+      "h": 0.0,
+      "s": 0.2,
+      "seed": 202612020,
+      "expected_delta": 0.00179641,
+      "observed_delta": 0.00163452,
+      "mc_se": 0.00034186
+    },
+    {
+      "p": 0.1,
+      "h": 0.5,
+      "s": 0.2,
+      "seed": 202612021,
+      "expected_delta": 0.00882353,
+      "observed_delta": 0.00918213,
+      "mc_se": 0.00033995
+    },
+    {
+      "p": 0.1,
+      "h": 1.0,
+      "s": 0.2,
+      "seed": 202612022,
+      "expected_delta": 0.01560694,
+      "observed_delta": 0.01558838,
+      "mc_se": 0.00036963
+    },
+    {
+      "p": 0.1,
+      "h": 0.5,
+      "s": 0.0,
+      "seed": 202612023,
+      "expected_delta": 0.0,
+      "observed_delta": -0.0001001,
+      "mc_se": 0.00033415
+    },
+    {
+      "p": 0.9,
+      "h": 0.0,
+      "s": 0.2,
+      "seed": 202612024,
+      "expected_delta": 0.01394148,
+      "observed_delta": 0.01428101,
+      "mc_se": 0.00031245
+    },
+    {
+      "p": 0.9,
+      "h": 0.5,
+      "s": 0.2,
+      "seed": 202612025,
+      "expected_delta": 0.00762712,
+      "observed_delta": 0.00736694,
+      "mc_se": 0.00031704
+    },
+    {
+      "p": 0.9,
+      "h": 1.0,
+      "s": 0.2,
+      "seed": 202612026,
+      "expected_delta": 0.0015025,
+      "observed_delta": 0.00172485,
+      "mc_se": 0.00032122
+    },
+    {
+      "p": 0.9,
+      "h": 0.5,
+      "s": 0.0,
+      "seed": 202612027,
+      "expected_delta": 0.0,
+      "observed_delta": 0.00021729,
+      "mc_se": 0.00032906
+    }
+  ]
+}

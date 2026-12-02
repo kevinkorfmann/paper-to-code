@@ -1,0 +1,27 @@
+initialize() {
+    initializeMutationRate(0.0);
+    initializeMutationType("m1", H, "f", S);
+    m1.convertToSubstitution = F;
+    initializeGenomicElementType("g1", m1, 1.0);
+    initializeGenomicElement(g1, 0, 0);
+    initializeRecombinationRate(0.0);
+}
+1 late() {
+    // At N=400, the HWE frequencies at p=0.10 and 0.90 yield integer counts.
+    numAA = asInteger(round(400 * P^2));
+    numAa = asInteger(round(800 * P * (1.0 - P)));
+    for (i in seqLen(REPS)) {
+        pop = sim.addSubpop(i + 1, 400);
+        aa2 = seqLen(2 * numAA);
+        het1 = 2 * (numAA + seqLen(numAa));
+        pop.genomes[c(aa2, het1)].addNewDrawnMutation(m1, 0);
+    }
+}
+2 late() {
+    for (pop in sim.subpopulations) {
+        if (pop.individualCount != 400)
+            stop("Unexpected census");
+        catn("COUNT " + sum(pop.genomes.countOfMutationsOfType(m1)));
+    }
+    sim.simulationFinished();
+}
