@@ -36,6 +36,7 @@ jobs:
           python -m examples.shared_routing_consensus.demo --check-sample
           python -m unittest discover -s examples/draft_temperature_calibration -v
           python -m unittest discover -s examples/dissparse_exact_mass -v
+          python -m unittest discover -s examples/loom_matrix_ports -v
           python examples/dissparse_exact_mass/demo.py > /tmp/dissparse-exact-mass.json
           diff -u examples/dissparse_exact_mass/sample_output.json /tmp/dissparse-exact-mass.json
           python examples/draft_temperature_calibration/demo.py > /tmp/draft-temperature.json
