@@ -1,0 +1,8 @@
+##fileformat=VCFv4.3
+##contig=<ID=1,length=1000>
+##FORMAT=<ID=GT,Number=1,Type=String,Description="Genotype">
+##FORMAT=<ID=AD,Number=R,Type=Integer,Description="Allelic depths">
+##FORMAT=<ID=DP,Number=1,Type=Integer,Description="Total read depth">
+#CHROM	POS	ID	REF	ALT	QUAL	FILTER	INFO	FORMAT	SYN1	SYN2
+1	101	.	A	C,G	.	PASS	.	GT:AD:DP	1/2:12,8,7:27	0/1:10,5,5:20
+1	202	.	A	T	.	PASS	.	GT:AD:DP	0/1:13,7:20	0/0:20,0:20

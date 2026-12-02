@@ -1,0 +1,260 @@
+{
+  "default": [
+    {
+      "pos": 101,
+      "ref": "A",
+      "alt": "C",
+      "sample": "SYN1",
+      "gt": "1/0",
+      "ad": [
+        12,
+        8
+      ],
+      "dp": 27,
+      "alt_fraction": "2/5",
+      "passes_toy_cutoff": true
+    },
+    {
+      "pos": 101,
+      "ref": "A",
+      "alt": "C",
+      "sample": "SYN2",
+      "gt": "0/1",
+      "ad": [
+        10,
+        5
+      ],
+      "dp": 20,
+      "alt_fraction": "1/3",
+      "passes_toy_cutoff": false
+    },
+    {
+      "pos": 101,
+      "ref": "A",
+      "alt": "G",
+      "sample": "SYN1",
+      "gt": "0/1",
+      "ad": [
+        12,
+        7
+      ],
+      "dp": 27,
+      "alt_fraction": "7/19",
+      "passes_toy_cutoff": true
+    },
+    {
+      "pos": 101,
+      "ref": "A",
+      "alt": "G",
+      "sample": "SYN2",
+      "gt": "0/0",
+      "ad": [
+        10,
+        5
+      ],
+      "dp": 20,
+      "alt_fraction": "1/3",
+      "passes_toy_cutoff": false
+    },
+    {
+      "pos": 202,
+      "ref": "A",
+      "alt": "T",
+      "sample": "SYN1",
+      "gt": "0/1",
+      "ad": [
+        13,
+        7
+      ],
+      "dp": 20,
+      "alt_fraction": "7/20",
+      "passes_toy_cutoff": true
+    },
+    {
+      "pos": 202,
+      "ref": "A",
+      "alt": "T",
+      "sample": "SYN2",
+      "gt": "0/0",
+      "ad": [
+        20,
+        0
+      ],
+      "dp": 20,
+      "alt_fraction": "0",
+      "passes_toy_cutoff": false
+    }
+  ],
+  "keep_sum": [
+    {
+      "pos": 101,
+      "ref": "A",
+      "alt": "C",
+      "sample": "SYN1",
+      "gt": "1/0",
+      "ad": [
+        19,
+        8
+      ],
+      "dp": 27,
+      "alt_fraction": "8/27",
+      "passes_toy_cutoff": false
+    },
+    {
+      "pos": 101,
+      "ref": "A",
+      "alt": "C",
+      "sample": "SYN2",
+      "gt": "0/1",
+      "ad": [
+        15,
+        5
+      ],
+      "dp": 20,
+      "alt_fraction": "1/4",
+      "passes_toy_cutoff": false
+    },
+    {
+      "pos": 101,
+      "ref": "A",
+      "alt": "G",
+      "sample": "SYN1",
+      "gt": "0/1",
+      "ad": [
+        20,
+        7
+      ],
+      "dp": 27,
+      "alt_fraction": "7/27",
+      "passes_toy_cutoff": false
+    },
+    {
+      "pos": 101,
+      "ref": "A",
+      "alt": "G",
+      "sample": "SYN2",
+      "gt": "0/0",
+      "ad": [
+        15,
+        5
+      ],
+      "dp": 20,
+      "alt_fraction": "1/4",
+      "passes_toy_cutoff": false
+    },
+    {
+      "pos": 202,
+      "ref": "A",
+      "alt": "T",
+      "sample": "SYN1",
+      "gt": "0/1",
+      "ad": [
+        13,
+        7
+      ],
+      "dp": 20,
+      "alt_fraction": "7/20",
+      "passes_toy_cutoff": true
+    },
+    {
+      "pos": 202,
+      "ref": "A",
+      "alt": "T",
+      "sample": "SYN2",
+      "gt": "0/0",
+      "ad": [
+        20,
+        0
+      ],
+      "dp": 20,
+      "alt_fraction": "0",
+      "passes_toy_cutoff": false
+    }
+  ],
+  "keep_sum_missing_gt": [
+    {
+      "pos": 101,
+      "ref": "A",
+      "alt": "C",
+      "sample": "SYN1",
+      "gt": "1/.",
+      "ad": [
+        19,
+        8
+      ],
+      "dp": 27,
+      "alt_fraction": "8/27",
+      "passes_toy_cutoff": false
+    },
+    {
+      "pos": 101,
+      "ref": "A",
+      "alt": "C",
+      "sample": "SYN2",
+      "gt": "0/1",
+      "ad": [
+        15,
+        5
+      ],
+      "dp": 20,
+      "alt_fraction": "1/4",
+      "passes_toy_cutoff": false
+    },
+    {
+      "pos": 101,
+      "ref": "A",
+      "alt": "G",
+      "sample": "SYN1",
+      "gt": "./1",
+      "ad": [
+        20,
+        7
+      ],
+      "dp": 27,
+      "alt_fraction": "7/27",
+      "passes_toy_cutoff": false
+    },
+    {
+      "pos": 101,
+      "ref": "A",
+      "alt": "G",
+      "sample": "SYN2",
+      "gt": "0/.",
+      "ad": [
+        15,
+        5
+      ],
+      "dp": 20,
+      "alt_fraction": "1/4",
+      "passes_toy_cutoff": false
+    },
+    {
+      "pos": 202,
+      "ref": "A",
+      "alt": "T",
+      "sample": "SYN1",
+      "gt": "0/1",
+      "ad": [
+        13,
+        7
+      ],
+      "dp": 20,
+      "alt_fraction": "7/20",
+      "passes_toy_cutoff": true
+    },
+    {
+      "pos": 202,
+      "ref": "A",
+      "alt": "T",
+      "sample": "SYN2",
+      "gt": "0/0",
+      "ad": [
+        20,
+        0
+      ],
+      "dp": 20,
+      "alt_fraction": "0",
+      "passes_toy_cutoff": false
+    }
+  ]
+}
