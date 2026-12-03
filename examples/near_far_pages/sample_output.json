@@ -1,0 +1,50 @@
+{
+  "all_mean": {
+    "original_dense_mass": 0.102464,
+    "pages": {
+      "far": [
+        "moderate"
+      ],
+      "near": [
+        "steady"
+      ]
+    },
+    "tokens": [
+      0,
+      5,
+      6
+    ]
+  },
+  "all_minmax": {
+    "original_dense_mass": 0.867433,
+    "pages": {
+      "far": [
+        "spike"
+      ],
+      "near": [
+        "loose"
+      ]
+    },
+    "tokens": [
+      0,
+      1,
+      7
+    ]
+  },
+  "regional": {
+    "original_dense_mass": 0.912203,
+    "pages": {
+      "far": [
+        "spike"
+      ],
+      "near": [
+        "steady"
+      ]
+    },
+    "tokens": [
+      0,
+      1,
+      5
+    ]
+  }
+}
