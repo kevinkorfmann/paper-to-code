@@ -1,0 +1,27 @@
+{
+  "diploids": 100,
+  "replicates_per_start": 1024,
+  "rows": [
+    {
+      "expected_change": 0.016168,
+      "mean_change": 0.017344,
+      "monte_carlo_se": 0.000743,
+      "seed": 20261203,
+      "start_p": 0.1
+    },
+    {
+      "expected_change": 0.0,
+      "mean_change": -0.000269,
+      "monte_carlo_se": 0.001114,
+      "seed": 20261204,
+      "start_p": 0.4
+    },
+    {
+      "expected_change": -0.037725,
+      "mean_change": -0.039028,
+      "monte_carlo_se": 0.001043,
+      "seed": 20261205,
+      "start_p": 0.7
+    }
+  ]
+}
