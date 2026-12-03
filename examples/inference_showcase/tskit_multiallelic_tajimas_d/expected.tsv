@@ -1,0 +1,4 @@
+window	polymorphic_positions	tskit_S	pairwise_differences	Tajimas_D
+0-10	1	1	0.533333	0.850568
+10-20	1	2	0.800000	-0.410669
+20-30	0	0	0.000000	nan
