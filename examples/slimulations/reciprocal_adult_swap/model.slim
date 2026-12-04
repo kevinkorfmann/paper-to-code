@@ -1,0 +1,29 @@
+initialize() {
+    initializeSLiMModelType("nonWF");
+    initializeMutationRate(0.0);
+    initializeMutationType("m1", 0.5, "f", 0.0);
+    m1.convertToSubstitution = F;
+    initializeGenomicElementType("g1", m1, 1.0);
+    initializeGenomicElement(g1, 0, 0);
+    initializeRecombinationRate(0.0);
+}
+1 early() {
+    for (i in seqLen(REPS)) {
+        a = sim.addSubpop(2 * i + 1, 100);
+        b = sim.addSubpop(2 * i + 2, 100);
+        marked = a.genomes[0].addNewDrawnMutation(m1, 0);
+        a.genomes[1:39].addMutations(marked);
+        b.genomes[seqLen(160)].addMutations(marked);
+        // Draw both groups before moving either.
+        outA = sample(a.individuals, K);
+        outB = sample(b.individuals, K);
+        a.takeMigrants(outB);
+        b.takeMigrants(outA);
+        if (a.individualCount != 100 | b.individualCount != 100)
+            stop("Unexpected census");
+        ca = sum(a.genomes.countOfMutationsOfType(m1));
+        cb = sum(b.genomes.countOfMutationsOfType(m1));
+        catn("COUNTS " + ca + " " + cb);
+    }
+    sim.simulationFinished();
+}

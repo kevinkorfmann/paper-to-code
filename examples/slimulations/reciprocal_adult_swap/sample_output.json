@@ -1,0 +1,15 @@
+{
+  "correlation": -1.0,
+  "diploids_per_deme": 100,
+  "expected_variance_a": 0.000517172,
+  "means": [
+    0.320156,
+    0.679844
+  ],
+  "pooled_counts": [
+    200
+  ],
+  "replicates": 2048,
+  "seed": 20261224,
+  "variance_a": 0.000526991
+}
