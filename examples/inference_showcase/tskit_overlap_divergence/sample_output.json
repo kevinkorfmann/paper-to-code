@@ -1,0 +1,6 @@
+{
+  "cross_distinct_pairs_only": 0.6666666666666666,
+  "cross_identical_duplicates_in_two_sets": 0.5,
+  "cross_overlapping": 0.5,
+  "within_one_set": 1.0
+}
