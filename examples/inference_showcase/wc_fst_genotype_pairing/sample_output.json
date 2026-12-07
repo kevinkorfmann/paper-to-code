@@ -1,0 +1,72 @@
+{
+  "numpy": "2.3.5",
+  "panels": {
+    "four_het_per_pop": {
+      "allele_counts": [
+        [
+          12,
+          4
+        ],
+        [
+          4,
+          12
+        ]
+      ],
+      "heterozygotes": [
+        4,
+        4
+      ],
+      "hudson_fst": 0.36,
+      "wc_components_per_allele": [
+        [
+          0.116071429,
+          0.116071429
+        ],
+        [
+          -0.053571429,
+          -0.053571429
+        ],
+        [
+          0.25,
+          0.25
+        ]
+      ],
+      "weir_cockerham_fst": 0.371428571
+    },
+    "zero_het_per_pop": {
+      "allele_counts": [
+        [
+          12,
+          4
+        ],
+        [
+          4,
+          12
+        ]
+      ],
+      "heterozygotes": [
+        0,
+        0
+      ],
+      "hudson_fst": 0.36,
+      "wc_components_per_allele": [
+        [
+          0.098214286,
+          0.098214286
+        ],
+        [
+          0.214285714,
+          0.214285714
+        ],
+        [
+          0.0,
+          0.0
+        ]
+      ],
+      "weir_cockerham_fst": 0.314285714
+    }
+  },
+  "python": "3.12.11",
+  "scikit_allel": "1.3.13",
+  "seed": null
+}
