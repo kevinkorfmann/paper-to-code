@@ -1,0 +1,30 @@
+[
+  {
+    "cached_keys": 1,
+    "exponential_mass": 1.0,
+    "linear_mass": 0.0,
+    "joint_output": 10.0,
+    "equal_branch_output": null
+  },
+  {
+    "cached_keys": 1,
+    "exponential_mass": 0.25,
+    "linear_mass": 1.0,
+    "joint_output": 2.0,
+    "equal_branch_output": 5.0
+  },
+  {
+    "cached_keys": 1,
+    "exponential_mass": 0.125,
+    "linear_mass": 3.0,
+    "joint_output": 1.68,
+    "equal_branch_output": 5.666667
+  },
+  {
+    "cached_keys": 2,
+    "exponential_mass": 0.700281,
+    "linear_mass": 0.413864,
+    "joint_output": 4.603084,
+    "equal_branch_output": 3.934416
+  }
+]
