@@ -224,6 +224,8 @@ jobs:
           python -m examples.slimulations.partial_turnover.demo --check-sample
           python -m unittest examples.slimulations.carrier_bottleneck.test_demo -v
           python -m examples.slimulations.carrier_bottleneck.demo --check-sample
+          python -m unittest examples.slimulations.sex_stratified_parents.test_demo -v
+          python -m examples.slimulations.sex_stratified_parents.demo --check-sample
 
   inference-showcase:
     runs-on: ubuntu-24.04

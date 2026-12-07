@@ -1,0 +1,39 @@
+// One generation of neutral autosomal inheritance in a sexual WF model.
+initialize() {
+    initializeSLiMModelType("WF");
+    initializeSex("A");
+    initializeMutationRate(0);
+    initializeMutationType("m1", 0.5, "f", 0.0);
+    m1.convertToSubstitution = F;
+    initializeGenomicElementType("g1", m1, 1.0);
+    initializeGenomicElement(g1, 0, 0);
+    initializeRecombinationRate(0);
+}
+
+1 late() {
+    for (i in seqLen(REPS)) {
+        sim.addSubpop(i + 1, 100, 0.1);
+        p = sim.subpopulations[i];
+        females = p.individuals[p.individuals.sex == "F"].genomes;
+        males = p.individuals[p.individuals.sex == "M"].genomes;
+        if (size(females) != 180 | size(males) != 20)
+            stop("Unexpected parental sex counts.");
+        marked = c(females[seqLen(F_COPIES)], males[seqLen(M_COPIES)]);
+        marked.addNewDrawnMutation(m1, 0);
+        if (sum(females.countOfMutationsOfType(m1)) != F_COPIES |
+            sum(males.countOfMutationsOfType(m1)) != M_COPIES)
+            stop("Unexpected parental allele counts.");
+    }
+}
+
+2 late() {
+    for (p in sim.subpopulations) {
+        inds = p.individuals;
+        if (size(inds) != 100)
+            stop("Unexpected offspring census.");
+        copies = inds.genome1.countOfMutationsOfType(m1) +
+                 inds.genome2.countOfMutationsOfType(m1);
+        catn("RESULT " + sum(copies) + " " + sum(copies == 1));
+    }
+    sim.simulationFinished();
+}

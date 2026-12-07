@@ -1,0 +1,30 @@
+{
+  "panels": {
+    "different_frequencies": {
+      "dam_copies": 36,
+      "expected": {
+        "offspring_frequency": 0.45,
+        "offspring_heterozygosity": 0.62,
+        "parental_census_frequency": 0.25
+      },
+      "offspring_frequency": 0.44950439,
+      "offspring_heterozygosity": 0.61866699,
+      "seed": 2026120702,
+      "sire_copies": 14
+    },
+    "same_frequency": {
+      "dam_copies": 45,
+      "expected": {
+        "offspring_frequency": 0.25,
+        "offspring_heterozygosity": 0.375,
+        "parental_census_frequency": 0.25
+      },
+      "offspring_frequency": 0.24957275,
+      "offspring_heterozygosity": 0.37524902,
+      "seed": 2026120701,
+      "sire_copies": 5
+    }
+  },
+  "replicates_per_panel": 2048,
+  "slim": "4.0.1"
+}
