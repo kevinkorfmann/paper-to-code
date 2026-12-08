@@ -1,0 +1,42 @@
+{
+  "independent": {
+    "adjacent_fraction": [
+      0.203375,
+      0.1977
+    ],
+    "expected_state_probabilities": [
+      0.64,
+      0.16,
+      0.16,
+      0.04
+    ],
+    "outer_fraction": 0.321825,
+    "seed": 82026121,
+    "state_counts": [
+      25542,
+      6550,
+      6323,
+      1585
+    ]
+  },
+  "no_double_switch": {
+    "adjacent_fraction": [
+      0.200575,
+      0.19965
+    ],
+    "expected_state_probabilities": [
+      0.6,
+      0.2,
+      0.2,
+      0.0
+    ],
+    "outer_fraction": 0.400225,
+    "seed": 82026122,
+    "state_counts": [
+      23991,
+      8023,
+      7986,
+      0
+    ]
+  }
+}

@@ -1,0 +1,51 @@
+initialize() {
+    initializeSLiMModelType("WF");
+    initializeMutationRate(0.0);
+    initializeMutationType("m1", 0.5, "f", 0.0);
+    initializeMutationType("m2", 0.5, "f", 0.0);
+    initializeMutationType("m3", 0.5, "f", 0.0);
+    m1.convertToSubstitution = F;
+    m2.convertToSubstitution = F;
+    m3.convertToSubstitution = F;
+    initializeGenomicElementType("g1", m1, 1.0);
+    initializeGenomicElement(g1, 0, 2);
+    initializeRecombinationRate(0.0);
+}
+1 early() { sim.addSubpop("p1", N); }
+1 late() {
+    g = p1.individuals.genome1;
+    g.addNewDrawnMutation(m1, 0);
+    g.addNewDrawnMutation(m2, 1);
+    g.addNewDrawnMutation(m3, 2);
+    sim.setValue("counts", rep(0, 4));
+}
+recombination() {
+    if (community.tick != 2) return F;
+    // Each gap has marginal r=0.2; only the double-switch mass differs.
+    u = runif(1);
+    state = 0;
+    if (u < DOUBLE)
+        state = 3;
+    else if (u < 0.2)
+        state = 1;
+    else if (u < 0.4 - DOUBLE)
+        state = 2;
+    counts = sim.getValue("counts");
+    counts[state] = counts[state] + 1;
+    sim.setValue("counts", counts);
+    if (state == 0) return F;
+    if (state == 1) breakpoints = 1;
+    if (state == 2) breakpoints = 2;
+    if (state == 3) breakpoints = c(1, 2);
+    return T;
+}
+2 late() {
+    g = p1.genomes;
+    a = g.countOfMutationsOfType(m1);
+    b = g.countOfMutationsOfType(m2);
+    cval = g.countOfMutationsOfType(m3);
+    genome = asInteger(a != b) + 2 * asInteger(b != cval);
+    catn("COUNTS," + paste(sim.getValue("counts"), sep=",") + "," +
+         paste(sapply(0:3, "sum(genome == applyValue);"), sep=",") + "," + sum(a != cval));
+    sim.simulationFinished();
+}
