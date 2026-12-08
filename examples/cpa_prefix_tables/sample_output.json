@@ -1,0 +1,38 @@
+{
+  "plural": {
+    "history": [
+      "The",
+      "cats",
+      "often",
+      "run"
+    ],
+    "local_only": [
+      "The",
+      "cats",
+      "often",
+      "runs"
+    ],
+    "verb_scores": {
+      "run": 2.0,
+      "runs": 1.0
+    }
+  },
+  "singular": {
+    "history": [
+      "The",
+      "cat",
+      "often",
+      "runs"
+    ],
+    "local_only": [
+      "The",
+      "cat",
+      "often",
+      "runs"
+    ],
+    "verb_scores": {
+      "run": 0.0,
+      "runs": 3.0
+    }
+  }
+}

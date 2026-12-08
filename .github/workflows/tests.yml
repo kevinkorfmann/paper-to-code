@@ -38,6 +38,8 @@ jobs:
           python -m unittest discover -s examples/dissparse_exact_mass -v
           python -m unittest discover -s examples/loom_matrix_ports -v
           python -m unittest discover -s examples/near_far_pages -v
+          python -m unittest examples.cpa_prefix_tables.test_demo -v
+          python -m examples.cpa_prefix_tables.demo --check-sample
           python examples/near_far_pages/demo.py > /tmp/near-far-pages.json
           diff -u examples/near_far_pages/sample_output.json /tmp/near-far-pages.json
           python examples/dissparse_exact_mass/demo.py > /tmp/dissparse-exact-mass.json
