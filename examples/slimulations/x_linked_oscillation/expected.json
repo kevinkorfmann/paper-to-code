@@ -1,0 +1,219 @@
+{
+  "arms": {
+    "A": [
+      {
+        "female_expected": 1.0,
+        "female_marked_total": [
+          20480,
+          20480
+        ],
+        "female_observed": 1.0,
+        "generation": 0,
+        "male_expected": 0.0,
+        "male_marked_total": [
+          0,
+          20480
+        ],
+        "male_observed": 0.0,
+        "pooled_expected": 0.5,
+        "pooled_observed": 0.5
+      },
+      {
+        "female_expected": 0.5,
+        "female_marked_total": [
+          10240,
+          20480
+        ],
+        "female_observed": 0.5,
+        "generation": 1,
+        "male_expected": 0.5,
+        "male_marked_total": [
+          10240,
+          20480
+        ],
+        "male_observed": 0.5,
+        "pooled_expected": 0.5,
+        "pooled_observed": 0.5
+      },
+      {
+        "female_expected": 0.5,
+        "female_marked_total": [
+          10173,
+          20480
+        ],
+        "female_observed": 0.49673,
+        "generation": 2,
+        "male_expected": 0.5,
+        "male_marked_total": [
+          10286,
+          20480
+        ],
+        "male_observed": 0.50225,
+        "pooled_expected": 0.5,
+        "pooled_observed": 0.49949
+      },
+      {
+        "female_expected": 0.5,
+        "female_marked_total": [
+          10153,
+          20480
+        ],
+        "female_observed": 0.49575,
+        "generation": 3,
+        "male_expected": 0.5,
+        "male_marked_total": [
+          10064,
+          20480
+        ],
+        "male_observed": 0.49141,
+        "pooled_expected": 0.5,
+        "pooled_observed": 0.49358
+      },
+      {
+        "female_expected": 0.5,
+        "female_marked_total": [
+          10178,
+          20480
+        ],
+        "female_observed": 0.49697,
+        "generation": 4,
+        "male_expected": 0.5,
+        "male_marked_total": [
+          10111,
+          20480
+        ],
+        "male_observed": 0.4937,
+        "pooled_expected": 0.5,
+        "pooled_observed": 0.49534
+      },
+      {
+        "female_expected": 0.5,
+        "female_marked_total": [
+          10188,
+          20480
+        ],
+        "female_observed": 0.49746,
+        "generation": 5,
+        "male_expected": 0.5,
+        "male_marked_total": [
+          10152,
+          20480
+        ],
+        "male_observed": 0.4957,
+        "pooled_expected": 0.5,
+        "pooled_observed": 0.49658
+      }
+    ],
+    "X": [
+      {
+        "female_expected": 1.0,
+        "female_marked_total": [
+          20480,
+          20480
+        ],
+        "female_observed": 1.0,
+        "generation": 0,
+        "male_expected": 0.0,
+        "male_marked_total": [
+          0,
+          10240
+        ],
+        "male_observed": 0.0,
+        "pooled_expected": 0.66667,
+        "pooled_observed": 0.66667
+      },
+      {
+        "female_expected": 0.5,
+        "female_marked_total": [
+          10240,
+          20480
+        ],
+        "female_observed": 0.5,
+        "generation": 1,
+        "male_expected": 1.0,
+        "male_marked_total": [
+          10240,
+          10240
+        ],
+        "male_observed": 1.0,
+        "pooled_expected": 0.66667,
+        "pooled_observed": 0.66667
+      },
+      {
+        "female_expected": 0.75,
+        "female_marked_total": [
+          15339,
+          20480
+        ],
+        "female_observed": 0.74897,
+        "generation": 2,
+        "male_expected": 0.5,
+        "male_marked_total": [
+          5131,
+          10240
+        ],
+        "male_observed": 0.50107,
+        "pooled_expected": 0.66667,
+        "pooled_observed": 0.66634
+      },
+      {
+        "female_expected": 0.625,
+        "female_marked_total": [
+          12881,
+          20480
+        ],
+        "female_observed": 0.62896,
+        "generation": 3,
+        "male_expected": 0.75,
+        "male_marked_total": [
+          7567,
+          10240
+        ],
+        "male_observed": 0.73896,
+        "pooled_expected": 0.66667,
+        "pooled_observed": 0.66563
+      },
+      {
+        "female_expected": 0.6875,
+        "female_marked_total": [
+          13941,
+          20480
+        ],
+        "female_observed": 0.68071,
+        "generation": 4,
+        "male_expected": 0.625,
+        "male_marked_total": [
+          6393,
+          10240
+        ],
+        "male_observed": 0.62432,
+        "pooled_expected": 0.66667,
+        "pooled_observed": 0.66191
+      },
+      {
+        "female_expected": 0.65625,
+        "female_marked_total": [
+          13433,
+          20480
+        ],
+        "female_observed": 0.65591,
+        "generation": 5,
+        "male_expected": 0.6875,
+        "male_marked_total": [
+          7012,
+          10240
+        ],
+        "male_observed": 0.68477,
+        "pooled_expected": 0.66667,
+        "pooled_observed": 0.66553
+      }
+    ]
+  },
+  "diploids_per_replicate": 80,
+  "replicates_per_arm": 256,
+  "seeds": {
+    "A": 20261210,
+    "X": 20261209
+  },
+  "slim_version": "4.0.1"
+}

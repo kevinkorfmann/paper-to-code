@@ -152,6 +152,8 @@ jobs:
         run: |
           slim -v
           python examples/slimulations/allele_model_diversity/check.py
+          python -m unittest examples.slimulations.x_linked_oscillation.test_demo -v
+          python -m examples.slimulations.x_linked_oscillation.demo --check-sample
           python -m unittest examples.slimulations.admixture_ld.test_demo -v
           python -m examples.slimulations.admixture_ld.demo --check-sample
           python -m unittest examples.slimulations.migration_graph.test_demo -v

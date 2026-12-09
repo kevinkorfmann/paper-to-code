@@ -1,0 +1,32 @@
+// One neutral marker: chromosome transmission only.
+initialize() {
+    initializeSLiMModelType("WF");
+    initializeSex(CHROM);
+    initializeMutationRate(0);
+    initializeMutationType("m1", 0.5, "f", 0.0);
+    m1.convertToSubstitution = F;
+    initializeGenomicElementType("g1", m1, 1.0);
+    initializeGenomicElement(g1, 0, 0);
+    initializeRecombinationRate(0);
+}
+
+1 late() {
+    for (i in seqLen(REPS)) {
+        p = sim.addSubpop(i + 1, N, sexRatio=0.5);
+        females = p.individuals[p.individuals.sex == "F"];
+        females.genomes.addNewDrawnMutation(m1, 0);
+    }
+    catn("counts,generation,female_marked,female_total,male_marked,male_total");
+}
+
+1:6 late() {
+    females = sim.subpopulations.individuals;
+    males = females[females.sex == "M"].genomes;
+    females = females[females.sex == "F"].genomes;
+    males = males[!males.isNullGenome];
+    catn(paste(c("counts", community.tick - 1,
+        sum(females.countOfMutationsOfType(m1)), size(females),
+        sum(males.countOfMutationsOfType(m1)), size(males)), sep=","));
+    if (community.tick == 6)
+        sim.simulationFinished();
+}
