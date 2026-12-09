@@ -1,0 +1,22 @@
+{
+  "dense_repaired": {
+    "p_token_0": 0.965555,
+    "score": 1.666667
+  },
+  "dense_stale": {
+    "p_token_0": 0.660756,
+    "score": 0.333333
+  },
+  "sparse": {
+    "p_token_0": 0.5,
+    "score": 0.0
+  },
+  "sparse_entropy_nats": 0.693147,
+  "sparse_repaired": {
+    "p_token_0": 0.880797,
+    "score": 1.0
+  },
+  "triggered_steps_1_based": [
+    3
+  ]
+}
