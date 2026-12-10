@@ -1,0 +1,37 @@
+initialize() {
+    initializeSLiMModelType("WF");
+    initializeMutationRate(0.0);
+    initializeMutationType("m1", 0.5, "f", 0.0);
+    initializeMutationType("m2", 0.5, "f", 0.0);
+    m1.convertToSubstitution = F;
+    m2.convertToSubstitution = F;
+    initializeGenomicElementType("g1", m1, 1.0);
+    initializeGenomicElement(g1, 0, 1);
+    initializeRecombinationRate(0.0);
+}
+1 early() { sim.addSubpop("p1", N); }
+1 late() {
+    p1.individuals.genome1.addNewDrawnMutation(m1, 0);
+    if (COUPLING)
+        p1.individuals.genome1.addNewDrawnMutation(m2, 1);
+    else
+        p1.individuals.genome2.addNewDrawnMutation(m2, 1);
+}
+recombination() {
+    // The marker interval has one possible breakpoint.
+    if (community.tick != 2 | runif(1) >= R) return F;
+    breakpoints = 1;
+    return T;
+}
+2 late() {
+    x = p1.individuals;
+    a1 = x.genome1.countOfMutationsOfType(m1);
+    a2 = x.genome2.countOfMutationsOfType(m1);
+    b1 = x.genome1.countOfMutationsOfType(m2);
+    b2 = x.genome2.countOfMutationsOfType(m2);
+    // Read out viability without advancing another generation.
+    keep = runif(N) < (1.0 + S)^(b1 + b2 - 2);
+    catn("COUNTS," + paste(c(N, sum(keep), sum(a1+a2), sum(b1+b2),
+         sum(a1[keep]+a2[keep]), sum(b1[keep]+b2[keep])), sep=","));
+    sim.simulationFinished();
+}
