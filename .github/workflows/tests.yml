@@ -23,6 +23,8 @@ jobs:
       - name: Run mathematical, numerical, CLI, and sample-output tests
         run: |
           python -m unittest examples.bilateral_buckets.test_demo -v
+          python -m unittest examples.recurrent_transformer_tiles.test_demo -v
+          python -m examples.recurrent_transformer_tiles.demo | diff -u examples/recurrent_transformer_tiles/expected.json -
           python -m unittest examples.entropy_kv_refresh.test_demo -v
           python -m examples.entropy_kv_refresh.demo | diff -u examples/entropy_kv_refresh/expected.json -
           python -m unittest examples.estra_variance.test_demo -v
