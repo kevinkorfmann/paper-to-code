@@ -1,0 +1,42 @@
+[
+  {
+    "cdf_at_2000": 0.6218393,
+    "initial_rate": 0.0005,
+    "mean": 4000.01,
+    "median": 1411.22,
+    "migration": 1e-05,
+    "pair": "same"
+  },
+  {
+    "cdf_at_2000": 0.0143452,
+    "initial_rate": 0.0,
+    "mean": 53999.92,
+    "median": 38055.68,
+    "migration": 1e-05,
+    "pair": "different"
+  },
+  {
+    "cdf_at_2000": 0.4154995,
+    "initial_rate": 0.0005,
+    "mean": 4000.0,
+    "median": 2665.98,
+    "migration": 0.001,
+    "pair": "same"
+  },
+  {
+    "cdf_at_2000": 0.3379144,
+    "initial_rate": 0.0,
+    "mean": 4500.0,
+    "median": 3197.81,
+    "migration": 0.001,
+    "pair": "different"
+  },
+  {
+    "cdf_at_2000": 0.6321206,
+    "initial_rate": 0.0005,
+    "mean": 2000.0,
+    "median": 1386.31,
+    "migration": 0.0,
+    "pair": "same"
+  }
+]
