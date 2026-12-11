@@ -1,0 +1,33 @@
+// Neutral WF offspring; m1 and m2 mark mutually exclusive alleles.
+initialize() {
+    initializeMutationRate(0);
+    initializeMutationType("m1", 0.5, "f", 0.0);
+    initializeMutationType("m2", 0.5, "f", 0.0);
+    m1.convertToSubstitution = F;
+    m2.convertToSubstitution = F;
+    initializeGenomicElementType("g1", m1, 1.0);
+    initializeGenomicElement(g1, 0, 0);
+    initializeRecombinationRate(0);
+    if (!exists("reps"))
+        defineConstant("reps", 1600);
+}
+1 late() {
+    for (i in seqLen(reps)) {
+        pop = sim.addSubpop(i, 20);
+        genomes = pop.genomes;
+        genomes[0:17].addNewDrawnMutation(m1, 0);
+        genomes[18:35].addNewDrawnMutation(m2, 0);
+    }
+}
+2 late() {
+    catn("a,b,c");
+    for (pop in sim.subpopulations) {
+        g = pop.genomes;
+        a = sum(g.countOfMutationsOfType(m1) > 0);
+        b = sum(g.countOfMutationsOfType(m2) > 0);
+        if (any((g.countOfMutationsOfType(m1) > 0) & (g.countOfMutationsOfType(m2) > 0)))
+            stop("A genome cannot contain both alleles.");
+        catn(paste(c(a, b, size(g)-a-b), sep=","));
+    }
+    sim.simulationFinished();
+}
