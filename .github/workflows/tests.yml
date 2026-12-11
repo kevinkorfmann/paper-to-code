@@ -70,6 +70,8 @@ jobs:
           python -m unittest discover -s examples/counting_geometry -t . -v
           python -m unittest discover -s examples/bias_pruning -t . -v
           python -m unittest discover -s examples/semantic_block_votes -t . -v
+          python -m unittest discover -s examples/softmax_fusion_atoms -v
+          python examples/softmax_fusion_atoms/demo.py | diff -u examples/softmax_fusion_atoms/sample_output.json -
       - name: Reproduce the checked output byte for byte
         run: |
           python -m examples.bilateral_buckets.demo > /tmp/bilateral.json
