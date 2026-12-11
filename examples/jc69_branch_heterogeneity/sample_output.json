@@ -1,0 +1,24 @@
+{
+  "versions": {
+    "python": "3.12.11",
+    "msprime": "1.4.4",
+    "tskit": "1.0.3",
+    "numpy": "2.5.4"
+  },
+  "sites_per_block": 50000,
+  "mutation_rate_per_site_per_generation": 0.5,
+  "uniform": {
+    "seed": 71027,
+    "branch_diversity_generations": 2.0,
+    "site_diversity_simulated": 0.54919,
+    "site_diversity_expected": 0.552302146413205,
+    "infinite_sites_linear_prediction": 1.0
+  },
+  "heterogeneous": {
+    "seed": 71028,
+    "branch_diversity_generations": 2.0,
+    "site_diversity_simulated": 0.44599,
+    "site_diversity_expected": 0.44493627058567714,
+    "infinite_sites_linear_prediction": 1.0
+  }
+}
