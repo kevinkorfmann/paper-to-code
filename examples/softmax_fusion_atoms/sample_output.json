@@ -1,0 +1,40 @@
+{
+  "seed": 61043,
+  "query_count": 64,
+  "dimension": 6,
+  "probe": [
+    4.0,
+    4.0,
+    4.0,
+    -3.0,
+    -3.0,
+    0.0
+  ],
+  "coordinate_output": 3.540893116,
+  "outputs": {
+    "1": {
+      "normalizers": 6,
+      "atom_terms": 12,
+      "probe_output": 3.540893116,
+      "all_query_errors_below_1e-12": true
+    },
+    "2": {
+      "normalizers": 3,
+      "atom_terms": 12,
+      "probe_output": 3.540893116,
+      "all_query_errors_below_1e-12": true
+    },
+    "3": {
+      "normalizers": 2,
+      "atom_terms": 16,
+      "probe_output": 3.540893116,
+      "all_query_errors_below_1e-12": true
+    },
+    "6": {
+      "normalizers": 1,
+      "atom_terms": 64,
+      "probe_output": 3.540893116,
+      "all_query_errors_below_1e-12": true
+    }
+  }
+}
