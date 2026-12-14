@@ -1,0 +1,4 @@
+group,n,homozygous_mutant_left,homozygous_mutant_right,both,mean_relative_viability
+founders,2,1,1,0,0.800000
+F1,20000,0,0,0,1.000000
+F2,20000,4995,4949,1235,0.903030

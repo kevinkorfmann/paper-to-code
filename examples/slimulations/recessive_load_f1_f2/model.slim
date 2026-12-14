@@ -1,0 +1,46 @@
+initialize() {
+    initializeSLiMModelType("nonWF");
+    initializeMutationRate(0);
+    initializeMutationType("m1", 0.5, "f", 0.0);
+    m1.convertToSubstitution = F;
+    initializeGenomicElementType("g1", m1, 1);
+    initializeGenomicElement(g1, 0, 1);
+    initializeRecombinationRate(0.5);
+    defineConstant("N", 20000);
+}
+1 early() {
+    sim.addSubpop("p1", 2);
+    sim.addSubpop("p2", 0);
+    sim.addSubpop("p3", 0);
+    a = p1.individuals[0].genomes;
+    b = p1.individuals[1].genomes;
+    a.addNewDrawnMutation(m1, 0);
+    b.addNewDrawnMutation(m1, 1);
+}
+reproduction(p1) {
+    if (sim.cycle == 2 & individual.index == 0) {
+        for (i in seqLen(N))
+            p2.addCrossed(p1.individuals[0], p1.individuals[1]);
+    }
+}
+reproduction(p2) {
+    if (sim.cycle == 3 & individual.index == 0) {
+        for (i in seqLen(N)) {
+            parents = sample(p2.individuals, 2, replace=F);
+            p3.addCrossed(parents[0], parents[1]);
+        }
+    }
+}
+function (void) report(o<Subpopulation>$ pop, s$ label) {
+    h0 = integer(0);
+    h1 = integer(0);
+    for (ind in pop.individuals) {
+        h0 = c(h0, sum(ind.genomes.containsMarkerMutation(m1, 0)) == 2);
+        h1 = c(h1, sum(ind.genomes.containsMarkerMutation(m1, 1)) == 2);
+    }
+    catn(label + "," + size(h0) + "," + sum(h0) + "," + sum(h1) + "," +
+        sum(h0 & h1) + "," + format("%.6f", mean(0.8^(h0 + h1))));
+}
+1 late() { report(p1, "founders"); }
+2 late() { report(p2, "F1"); }
+3 late() { report(p3, "F2"); sim.simulationFinished(); }
