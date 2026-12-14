@@ -1,0 +1,4 @@
+Python 3.12.11, tskit 1.0.3; deterministic
+A within full tree sequence: [1, 0, 0, 1]
+A after simplify to A only: [0, 0, 0, 0]
+Joint nonzero bins (A count, B count, sites): [(0, 1, 1), (3, 0, 1)]
