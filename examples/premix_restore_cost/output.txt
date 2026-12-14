@@ -1,0 +1,4 @@
+deep blocks on host: restore=2, load=0, replay=6, total=6
+deep blocks on accelerator: restore=2, load=0, replay=6, total=6
+deep blocks and state on accelerator: restore=4, load=0, replay=0, total=0
+early KV gap: restore=0, load=0, replay=12, total=12
