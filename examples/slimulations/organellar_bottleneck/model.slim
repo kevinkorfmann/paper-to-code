@@ -1,0 +1,32 @@
+initialize() {
+    initializeSLiMModelType("nonWF");
+    initializeMutationRate(0);
+    initializeMutationType("m1", 0.5, "f", 0.0);
+    m1.convertToSubstitution = F;
+    initializeGenomicElementType("g1", m1, 1);
+    initializeGenomicElement(g1, 0, 0);
+    initializeRecombinationRate(0);
+    defineConstant("REPS", 2048);
+}
+1 early() {
+    sim.addSubpop("p1", 100);
+    sim.addSubpop("p2", 0);
+    p1.individuals[0:9].genomes.addNewDrawnMutation(m1, 0);
+}
+reproduction(p1) {
+    if (sim.cycle != 2 | individual.index != 0)
+        return;
+    for (n in c(10, 100)) {
+        counts = rep(0, REPS);
+        for (r in seqLen(REPS)) {
+            parents = sample(p1.individuals, n, replace=T);
+            for (p in parents) {
+                offspring = p2.addCloned(p);
+                counts[r] = counts[r] + asInteger(offspring.genome1.containsMarkerMutation(m1, 0));
+            }
+        }
+        catn(n + "," + REPS + "," + sum(counts == 0) + "," +
+            format("%.6f", mean(counts / n)) + "," + format("%.6f", var(counts / n)));
+    }
+}
+2 late() { sim.simulationFinished(); }
