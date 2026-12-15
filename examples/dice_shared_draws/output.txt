@@ -1,0 +1,5 @@
+fixture: draft alone=0; draft + draw=1; target + draw=1
+seed=448015, trials=8192, target counts=[4361, 2410, 1421]
+logits only: 4361/8192
+independent draws: 3173/8192
+shared draws: 7616/8192
