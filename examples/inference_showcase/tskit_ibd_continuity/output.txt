@@ -1,0 +1,5 @@
+Python 3.12.11, tskit 1.0.3; deterministic
+redundant edges: raw=[(0, 10, 4), (10, 20, 4)]
+  squashed=[(0, 20, 4)]; min_span=15: [(0, 20, 4)]
+different parents: raw=[(0, 10, 4), (10, 20, 4)]
+  squashed=[(0, 10, 4), (10, 20, 4)]; min_span=15: []
