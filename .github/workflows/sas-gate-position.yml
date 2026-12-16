@@ -1,0 +1,23 @@
+name: SAS gate position example
+on:
+  push:
+    paths:
+      - 'examples/sas_gate_position/**'
+      - '.github/workflows/sas-gate-position.yml'
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+        with:
+          python-version: '3.14.5'
+      - run: |
+          python -m unittest examples.sas_gate_position.test_demo -v
+          python -m examples.sas_gate_position.demo > /tmp/sas-output.txt
+          diff -u examples/sas_gate_position/sample.txt /tmp/sas-output.txt
