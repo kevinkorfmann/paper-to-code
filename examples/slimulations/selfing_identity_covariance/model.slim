@@ -1,0 +1,33 @@
+// One-generation Mendelian sampling at two independently assorting loci.
+initialize() {
+    initializeMutationRate(0.0);
+    initializeMutationType("m1", 0.5, "f", 0.0);
+    initializeGenomicElementType("g1", m1, 1.0);
+    initializeGenomicElement(g1, 0, 1);
+    initializeRecombinationRate(0.5);
+    defineConstant("N", 100000);
+}
+
+function (logical) heterozygous(logical sameParent) {
+    n = size(sameParent);
+    firstP = rbinom(n, 2, 0.5) / 2.0;
+    otherP = rbinom(n, 2, 0.5) / 2.0;
+    secondP = ifelse(sameParent, firstP, otherP);
+    return (rbinom(n, 1, firstP) != rbinom(n, 1, secondP));
+}
+
+1 late() {
+    selfed = (rbinom(N, 1, 0.5) == 1);
+    h1 = heterozygous(selfed);
+    h2 = heterozygous(selfed);
+    for (label in c("shared_class", "shuffled_control")) {
+        if (label == "shuffled_control")
+            h2 = sample(h2, N, replace=F);
+        a = mean(asInteger(h1));
+        b = mean(asInteger(h2));
+        both = mean(asInteger(h1 & h2));
+        values = format("%.6f", c(a, b, both, both - a * b));
+        catn("RESULT " + label + " " + paste(values, sep=" "));
+    }
+    sim.simulationFinished();
+}
