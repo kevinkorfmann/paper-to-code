@@ -1,0 +1,4 @@
+Equal history scores, all attention logits zero
+Current-token value readout, inner gate: 0.500
+Current-token value readout, outer gate: 0.333
+Inner readout after +1000 score shift:  0.500
