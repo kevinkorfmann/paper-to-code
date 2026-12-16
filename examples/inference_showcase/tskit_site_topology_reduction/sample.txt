@@ -1,0 +1,6 @@
+Full intervals (left, right, root age): [(0, 10, 1), (10, 20, 9), (20, 30, 3)]
+Full branch diversity: 8.666667
+Full site diversity:   0.066667
+Site topology intervals (left, right, root age): [(0, 25, 1), (25, 30, 3)]
+Site topology branch diversity: 2.666667
+Site topology site diversity:   0.066667
