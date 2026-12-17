@@ -1,0 +1,29 @@
+// A haploid Cannings toy in SLiM/Eidos; each entry is one offspring copy.
+initialize() {
+    initializeSLiMModelType("nonWF");
+    initializeMutationRate(0.0);
+    initializeMutationType("m1", 0.5, "f", 0.0);
+    initializeGenomicElementType("g1", m1, 1.0);
+    initializeGenomicElement(g1, 0, 0);
+    initializeRecombinationRate(0.0);
+    if (!exists("REPS")) defineConstant("REPS", 200000);
+}
+
+1 early() {
+    even = rep(0:49, 2);
+    skew = c(rep(0, 10), rep(1:5, 2), 6:85);
+    for (arm in 0:1) {
+        parents = even;
+        if (arm == 1) parents = skew;
+        pairs = 0;
+        triples = 0;
+        for (i in seqLen(REPS)) {
+            ids = sample(parents, 3, replace=F);
+            pair = ids[0] == ids[1];
+            pairs = pairs + asInteger(pair);
+            triples = triples + asInteger(pair & (ids[1] == ids[2]));
+        }
+        catn("RESULT " + arm + " " + size(parents) + " " + REPS + " " + pairs + " " + triples);
+    }
+    sim.simulationFinished();
+}
