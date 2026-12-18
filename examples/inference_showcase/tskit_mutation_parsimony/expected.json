@@ -1,0 +1,66 @@
+{
+  "clade_root_A": {
+    "ancestral": "A",
+    "changes": [
+      [
+        4,
+        "G"
+      ]
+    ],
+    "reconstructed": [
+      "G",
+      "G",
+      "A",
+      "A"
+    ]
+  },
+  "clade_root_G": {
+    "ancestral": "G",
+    "changes": [
+      [
+        5,
+        "A"
+      ]
+    ],
+    "reconstructed": [
+      "G",
+      "G",
+      "A",
+      "A"
+    ]
+  },
+  "split_carriers": {
+    "ancestral": "A",
+    "changes": [
+      [
+        2,
+        "G"
+      ],
+      [
+        0,
+        "G"
+      ]
+    ],
+    "reconstructed": [
+      "G",
+      "A",
+      "G",
+      "A"
+    ]
+  },
+  "split_with_missing": {
+    "ancestral": "A",
+    "changes": [
+      [
+        6,
+        "G"
+      ]
+    ],
+    "reconstructed": [
+      "G",
+      "G",
+      "G",
+      "G"
+    ]
+  }
+}
