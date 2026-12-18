@@ -1,0 +1,31 @@
+// Fixed diploid panels; repeat only observation, not reproduction.
+initialize() {
+    initializeSLiMModelType("nonWF");
+    initializeMutationRate(0.0);
+    initializeMutationType("m1", 0.5, "f", 0.0);
+    initializeGenomicElementType("g1", m1, 1.0);
+    initializeGenomicElement(g1, 0, 0);
+    initializeRecombinationRate(0.0);
+    if (!exists("REPS")) defineConstant("REPS", 100000);
+}
+
+1 early() {
+    for (h in c(0, 50, 100)) {
+        pop = sim.addSubpop(1 + asInteger(h / 50), 100);
+        nAA = asInteger((100 - h) / 2);
+        individuals = pop.individuals;
+        first = c(seqLen(nAA), nAA + seqLen(h));
+        if (size(first) == 0) stop("panel must contain A");
+        allele = individuals[first].genome1.addNewDrawnMutation(m1, 0);
+        if (nAA > 0) individuals[seqLen(nAA)].genome2.addMutations(allele);
+        x = asInteger(individuals.genome1.containsMutations(allele));
+        y = asInteger(individuals.genome2.containsMutations(allele));
+        het = sum(x != y);
+        homA = sum((x + y) == 2);
+        // One fair draw per heterozygote; homozygotes contribute deterministically.
+        counts = homA + rbinom(REPS, het, 0.5);
+        catn("RESULT " + het + " " + sum(x + y) + " " + REPS + " " +
+             sum(counts) + " " + sum((counts - 50)*(counts - 50)));
+    }
+    sim.simulationFinished();
+}
