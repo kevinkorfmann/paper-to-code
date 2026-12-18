@@ -1,0 +1,20 @@
+name: Attention bias fold toy
+on:
+  push:
+    branches: ['paper/2026-12-18-key-bias-fold']
+    paths: ['examples/attention_bias_fold/**', '.github/workflows/attention-bias-fold.yml']
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: examples/attention_bias_fold
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m unittest -v
+      - run: python demo.py | diff -u expected.txt -
