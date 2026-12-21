@@ -1,0 +1,2 @@
+more_young: young spans [90, 40], window medians [10, 100], pooled median 10
+less_young: young spans [60, 10], window medians [10, 100], pooled median 100
