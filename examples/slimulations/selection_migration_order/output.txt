@@ -1,0 +1,18 @@
+// Initial random seed:
+20261221
+
+// RunInitializeCallbacks():
+initializeSLiMModelType(modelType = 'nonWF');
+initializeMutationRate(0);
+initializeMutationType(1, 0.5, "f", 0);
+initializeGenomicElementType(1, m1, 1);
+initializeGenomicElement(g1, 0, 0);
+initializeRecombinationRate(0);
+
+// Starting run at tick <start>:
+1 
+
+4 checks passed
+migrants_then_viability 0.111150
+viability_then_migrants 0.200128
+neutral_both_orders 0.200128

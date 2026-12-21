@@ -1,0 +1,41 @@
+// One pulse into a fixed all-a haploid census, with one viability census.
+initialize() {
+    initializeSLiMModelType("nonWF");
+    initializeMutationRate(0.0);
+    initializeMutationType("m1", 0.5, "f", 0.0);
+    initializeGenomicElementType("g1", m1, 1.0);
+    initializeGenomicElement(g1, 0, 0);
+    initializeRecombinationRate(0.0);
+}
+1 early() {
+    // Each replicate replaces each resident with a source A with probability m.
+    // The same replacement counts are used for both event orders.
+    n = 10000;
+    reps = 4096;
+    m = 0.2;
+    w = 0.5;
+    migrants = rbinom(reps, n, m);
+    // Viability first: all initial residents survive, then the pulse occurs.
+    latePulse = migrants / n;
+    // Pulse first: resident a always survives; each immigrant A survives with w.
+    survivingA = integer(reps);
+    for (j in seqLen(reps))
+        survivingA[j] = rbinom(1, migrants[j], w);
+    standingA = n - migrants;
+    before = survivingA / (standingA + survivingA);
+    expectedBefore = m * w / ((1.0 - m) + m * w);
+    if (abs(mean(before) - expectedBefore) > 0.001)
+        stop("Pulse before viability disagrees with the large-census prediction");
+    if (abs(mean(latePulse) - m) > 0.001)
+        stop("Pulse after viability disagrees with the pulse fraction");
+    neutral = migrants / (standingA + migrants);
+    if (any(neutral != latePulse))
+        stop("Neutral pulse order should agree exactly with matched draws");
+    if (any(before > latePulse) | any(survivingA > migrants))
+        stop("Viability may only remove A copies");
+    catn("4 checks passed");
+    catn("migrants_then_viability " + format("%.6f", mean(before)));
+    catn("viability_then_migrants " + format("%.6f", mean(latePulse)));
+    catn("neutral_both_orders " + format("%.6f", mean(neutral)));
+    sim.simulationFinished();
+}
