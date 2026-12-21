@@ -1,0 +1,4 @@
+5 checks passed
+query cosine = 0.995037
+reuse: ((3, 0), 3, False)
+fallback: ((2, 3), 4, True)
