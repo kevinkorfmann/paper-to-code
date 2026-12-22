@@ -1,0 +1,8 @@
+listed=[3]
+links (parent, child, left, right)=[(3, 0, 0, 100), (3, 1, 0, 100)]
+B direct-to-sample span=200
+listed=[2, 3]
+links (parent, child, left, right)=[(2, 0, 0, 60), (2, 1, 0, 60), (3, 0, 60, 100), (3, 1, 60, 100), (3, 2, 0, 60)]
+B direct-to-sample span=80
+B total inherited span=200
+A total inherited span=120
