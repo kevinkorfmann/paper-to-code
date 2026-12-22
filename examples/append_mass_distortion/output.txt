@@ -1,0 +1,9 @@
+prefix outputs: 0.500000 0.500000
+prefix masses: 4.000000 16.000000
+suffix mass | exact | shifted | absolute error
+          0 | +0.500000 | +0.500000 | 0.000000
+          1 | +0.200000 | +0.411765 | 0.211765
+          8 | -0.500000 | +0.000000 | 0.500000
+         64 | -0.911765 | -0.700000 | 0.211765
+peak suffix mass: 8.000000
+mass-corrected error at peak: 0.000000
