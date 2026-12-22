@@ -1,0 +1,5 @@
+5 checks passed
+arm early_Aa late_Aa survival
+transmission 0.749912 0.749912 1.000000
+viability 0.500155 0.750067 0.666814
+Mendelian 0.500155 0.500155 1.000000

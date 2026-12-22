@@ -1,0 +1,46 @@
+// Abstract fixed-parent backcross. Only counts, not a molecular drive model.
+initialize() {
+    initializeSLiMModelType("nonWF");
+    initializeMutationRate(0.0);
+    initializeMutationType("m1", 0.5, "f", 0.0);
+    initializeGenomicElementType("g1", m1, 1.0);
+    initializeGenomicElement(g1, 0, 0);
+    initializeRecombinationRate(0.0);
+}
+1 early() {
+    n = 1000;
+    reps = 2048;
+    // Aa x aa: every offspring is Aa or aa.
+    // Arm T: biased transmission, equal survival.
+    biasedAa = rbinom(reps, n, 0.75);
+    // Arm V: fair transmission, Aa survival 1, aa survival 1/3.
+    fairAa = rbinom(reps, n, 0.5);
+    survivingaa = integer(reps);
+    for (j in seqLen(reps))
+        survivingaa[j] = rbinom(1, n - fairAa[j], 1.0/3.0);
+    total = n * reps;
+    earlyT = sum(biasedAa) / total;
+    earlyV = sum(fairAa) / total;
+    lateT = earlyT;
+    lateV = sum(fairAa) / sum(fairAa + survivingaa);
+    survivalV = sum(fairAa + survivingaa) / total;
+    // All proportions are pooled over replicate crosses.
+    if (abs(earlyT - 0.75) > 0.002 | abs(earlyV - 0.5) > 0.002)
+        stop("Wrong embryo genotype fractions");
+    if (abs(lateT - 0.75) > 0.002 | abs(lateV - 0.75) > 0.002)
+        stop("Wrong surviving genotype fractions");
+    if (abs(survivalV - 2.0/3.0) > 0.002)
+        stop("Wrong viability census expectation");
+    if (any(survivingaa < 0) | any(survivingaa > n - fairAa))
+        stop("Invalid survivor counts");
+    // Matched Mendelian control: omit viability and use the same fair draws.
+    neutralLate = sum(fairAa) / total;
+    if (neutralLate != earlyV | abs(neutralLate - 0.5) > 0.002)
+        stop("Wrong matched Mendelian control");
+    catn("5 checks passed");
+    catn("arm early_Aa late_Aa survival");
+    catn("transmission " + format("%.6f", earlyT) + " " + format("%.6f", lateT) + " 1.000000");
+    catn("viability " + format("%.6f", earlyV) + " " + format("%.6f", lateV) + " " + format("%.6f", survivalV));
+    catn("Mendelian " + format("%.6f", earlyV) + " " + format("%.6f", neutralLate) + " 1.000000");
+    sim.simulationFinished();
+}
