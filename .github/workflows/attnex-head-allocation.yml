@@ -1,0 +1,20 @@
+name: AttnEx allocation
+on:
+  push:
+    paths:
+      - 'examples/attnex_head_allocation/**'
+      - '.github/workflows/attnex-head-allocation.yml'
+  workflow_dispatch:
+jobs:
+  checks:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Run checks and compare expected output
+        shell: bash
+        run: |
+          set -o pipefail
+          python examples/attnex_head_allocation/model.py | diff -u examples/attnex_head_allocation/output.txt -

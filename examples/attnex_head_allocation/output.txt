@@ -1,0 +1,3 @@
+5 checks passed
+uniform: heads=(8, 8), mean coverage=92.5%
+greedy: heads=(4, 8), mean coverage=92.0%
