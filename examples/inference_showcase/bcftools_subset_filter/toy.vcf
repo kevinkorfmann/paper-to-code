@@ -1,0 +1,10 @@
+##fileformat=VCFv4.3
+##contig=<ID=1,length=100>
+##INFO=<ID=AC,Number=A,Type=Integer,Description="Alternate allele count">
+##INFO=<ID=AN,Number=1,Type=Integer,Description="Called allele count">
+##FORMAT=<ID=GT,Number=1,Type=String,Description="Genotype">
+#CHROM	POS	ID	REF	ALT	QUAL	FILTER	INFO	FORMAT	A1	A2	B1	B2
+1	10	.	A	G	.	PASS	AC=4;AN=8	GT	0/0	0/0	1/1	1/1
+1	20	.	A	G	.	PASS	AC=2;AN=8	GT	0/1	0/1	0/0	0/0
+1	30	.	A	G	.	PASS	AC=4;AN=8	GT	0/1	0/1	0/1	0/1
+1	40	.	A	G	.	PASS	AC=1;AN=8	GT	0/0	0/0	0/1	0/0
