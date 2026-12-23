@@ -1,0 +1,32 @@
+// Mendelian autosomal gene-copy collision in a one-generation mating toy.
+// The actual pedigree is represented by parental copy IDs, not genomes.
+initialize() {
+    initializeSLiMModelType("nonWF");
+    initializeMutationRate(0);
+    initializeMutationType("m1", 0.5, "f", 0.0);
+    initializeGenomicElementType("g1", m1, 1.0);
+    initializeGenomicElement(g1, 0, 0);
+    initializeRecombinationRate(0);
+    defineConstant("TRIALS", 1000000);
+}
+function (integer) drawCopies(integer$ nf, integer$ nm) {
+    // Random maternal and paternal copy per offspring; random homolog.
+    // Label the two parental pools with disjoint IDs.
+    maternal = sample(seqLen(2*nf), TRIALS, replace=T);
+    paternal = 2*nf + sample(seqLen(2*nm), TRIALS, replace=T);
+    side = rbinom(TRIALS, 1, 0.5);
+    return ifelse(side == 0, maternal, paternal);
+}
+function (void) report(integer$ nf, integer$ nm) {
+    a = drawCopies(nf, nm);
+    b = drawCopies(nf, nm);
+    n = sum(a == b);
+    catn(paste(c(nf, nm, TRIALS, n), sep="\t"));
+}
+1 early() {
+    catn("females\tmales\ttrials\tshared_parental_copy");
+    report(50, 50);
+    report(95, 5);
+    report(5, 95);
+    sim.simulationFinished();
+}
