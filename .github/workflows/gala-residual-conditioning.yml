@@ -1,0 +1,22 @@
+name: GALA residual conditioning
+on:
+  push:
+    paths:
+      - 'examples/gala_residual_conditioning/**'
+      - '.github/workflows/gala-residual-conditioning.yml'
+  workflow_dispatch:
+jobs:
+  checks:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Run unit tests and compare expected output
+        shell: bash
+        working-directory: examples/gala_residual_conditioning
+        run: |
+          set -o pipefail
+          python -m unittest -v demo
+          python demo.py | diff -u expected.tsv -
