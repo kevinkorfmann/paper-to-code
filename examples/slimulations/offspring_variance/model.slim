@@ -1,0 +1,30 @@
+// One-generation count model. Each A parent produces exactly two clones;
+// each B parent independently produces zero or four with equal probability.
+// No environmental correlation, mutation, migration, or density dependence.
+initialize() {
+    initializeSLiMModelType("nonWF");
+    initializeMutationRate(0);
+    initializeMutationType("m1", 0.5, "f", 0.0);
+    initializeGenomicElementType("g1", m1, 1.0);
+    initializeGenomicElement(g1, 0, 0);
+    initializeRecombinationRate(0);
+    defineConstant("R", 200000);
+}
+1 early() {
+    catn("arm\tn_per_type\treplicates\tmean_A_brood\tmean_B_brood\tmean_A_fraction\tMC_SE");
+    for (n in c(2, 10, 100)) {
+        // Binomial counts are equivalent to independent parental broods.
+        a = 2*n;
+        b = 4*rbinom(R, n, 0.5);
+        p = a/(a+b);
+        catn(paste(c("variable_B", n, R, format("%.8f", a/n),
+            format("%.8f", mean(b)/n), format("%.8f", mean(p)),
+            format("%.8f", sd(p)/sqrt(R))), sep="\t"));
+        b_control = rep(2*n, R);
+        p_control = a/(a+b_control);
+        catn(paste(c("equal_broods", n, R, format("%.8f", a/n),
+            format("%.8f", mean(b_control)/n), format("%.8f", mean(p_control)),
+            format("%.8f", sd(p_control)/sqrt(R))), sep="\t"));
+    }
+    sim.simulationFinished();
+}
