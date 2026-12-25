@@ -1,0 +1,28 @@
+initialize() {
+    initializeMutationRate(0.0);
+    initializeMutationType("m1", 0.5, "f", 0.0);
+    initializeMutationType("m2", 0.5, "f", 0.0);
+    m1.convertToSubstitution = F;
+    m2.convertToSubstitution = F;
+    initializeGenomicElementType("g1", c(m1,m2), c(1.0,1.0));
+    initializeGenomicElement(g1, 0, 1);
+    initializeRecombinationRate(RATE);
+}
+1 late() {
+    sim.addSubpop("p1", N);
+    // Every parent is A1 A2 / a1 a2, with two distinct neutral markers.
+    g = p1.individuals.genome1;
+    g.addNewDrawnMutation(m1, 0);
+    g.addNewDrawnMutation(m2, 1);
+    a = p1.individuals.genome1.countOfMutationsOfType(m1) + p1.individuals.genome2.countOfMutationsOfType(m1);
+    b = p1.individuals.genome1.countOfMutationsOfType(m2) + p1.individuals.genome2.countOfMutationsOfType(m2);
+    if (!all(a == 1) | !all(b == 1)) stop("incorrect founder genotype counts");
+}
+2 late() {
+    a = p1.individuals.genome1.countOfMutationsOfType(m1) + p1.individuals.genome2.countOfMutationsOfType(m1);
+    b = p1.individuals.genome1.countOfMutationsOfType(m2) + p1.individuals.genome2.countOfMutationsOfType(m2);
+    k = a+b;
+    catn("COUNTS " + paste(sapply(0:4, "sum(k == applyValue);"), sep=" "));
+    catn("MARGINALS " + sum(a) + " " + sum(b));
+    sim.simulationFinished();
+}

@@ -1,0 +1,68 @@
+{
+  "diploid_offspring_per_arm": 20000,
+  "rows": [
+    {
+      "counts": [
+        5109,
+        0,
+        9873,
+        0,
+        5018
+      ],
+      "expected_extreme_fraction": 0.5,
+      "expected_mean": 0.5,
+      "expected_variance": 0.125,
+      "extreme_fraction": 0.50635,
+      "marginal_frequencies": [
+        0.497725,
+        0.497725
+      ],
+      "mean": 0.497725,
+      "r": 0.0,
+      "seed": 20261225,
+      "variance": 0.126582
+    },
+    {
+      "counts": [
+        2753,
+        3714,
+        6896,
+        3811,
+        2826
+      ],
+      "expected_extreme_fraction": 0.28125,
+      "expected_mean": 0.5,
+      "expected_variance": 0.09375,
+      "extreme_fraction": 0.27895,
+      "marginal_frequencies": [
+        0.5032,
+        0.502875
+      ],
+      "mean": 0.503038,
+      "r": 0.25,
+      "seed": 20261226,
+      "variance": 0.093244
+    },
+    {
+      "counts": [
+        1280,
+        4967,
+        7563,
+        4946,
+        1244
+      ],
+      "expected_extreme_fraction": 0.125,
+      "expected_mean": 0.5,
+      "expected_variance": 0.0625,
+      "extreme_fraction": 0.1262,
+      "marginal_frequencies": [
+        0.502125,
+        0.49555
+      ],
+      "mean": 0.498837,
+      "r": 0.5,
+      "seed": 20261227,
+      "variance": 0.062527
+    }
+  ]
+}
