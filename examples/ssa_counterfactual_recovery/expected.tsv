@@ -1,0 +1,7 @@
+fixture	protected	resident	output	accepted
+single	-	B,C	0	False
+single	A	A,C	9/10	True
+double	-	B,C	0	False
+double	A	A,C	1/2	False
+double	D	D,C	1/2	False
+double	A,D	A,D	1	True
