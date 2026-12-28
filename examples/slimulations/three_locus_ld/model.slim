@@ -1,0 +1,41 @@
+// One-gamete Mendelian sampling with neutral biallelic markers.
+// Each gamete receives alleles from two independently sampled parental haplotypes.
+initialize() {
+    if (!exists("N")) defineConstant("N", 100000);
+    if (N < 100 | N > 1000000 | N != asInteger(N))
+        stop("N must be an integer in [100, 1000000].");
+    initializeSLiMModelType("nonWF");
+    initializeMutationRate(0.0);
+    initializeMutationType("m1", 0.5, "f", 0.0);
+    initializeGenomicElementType("g1", m1, 1.0);
+    initializeGenomicElement(g1, 0, 0);
+    initializeRecombinationRate(0.0);
+}
+
+1 early() {
+    // Haplotype h = 4*A + 2*B + C.
+    A = c(0,0,0,0,1,1,1,1);
+    B = c(0,0,1,1,0,0,1,1);
+    C = c(0,1,0,1,0,1,0,1);
+    for (panel in c("even", "full")) {
+        pool = (panel == "even") ? c(0,3,5,6) else 0:7;
+        for (mode in c("linked", "independent")) {
+            h0 = sample(pool, N, replace=T);
+            h1 = sample(pool, N, replace=T);
+            chooseA = rbinom(N, 1, 0.5) == 1;
+            if (mode == "linked") {
+                chooseB = chooseA;
+                chooseC = chooseA;
+            } else {
+                chooseB = rbinom(N, 1, 0.5) == 1;
+                chooseC = rbinom(N, 1, 0.5) == 1;
+            }
+            h = 4 * ifelse(chooseA,A[h0],A[h1]) +
+                2 * ifelse(chooseB,B[h0],B[h1]) +
+                    ifelse(chooseC,C[h0],C[h1]);
+            counts = sapply(0:7, "sum(h == applyValue);");
+            catn("DATA," + panel + "," + mode + "," + paste(counts, sep=","));
+        }
+    }
+    sim.simulationFinished();
+}

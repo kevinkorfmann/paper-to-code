@@ -1,0 +1,166 @@
+{
+  "arms": {
+    "even_independent": {
+      "counts": [
+        15793,
+        9307,
+        9324,
+        15812,
+        9254,
+        15704,
+        15561,
+        9245
+      ],
+      "exact": {
+        "allele_frequencies": [
+          0.5,
+          0.5,
+          0.5
+        ],
+        "even_frequency": 0.625,
+        "pairwise_D": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "third_central_moment": -0.03125
+      },
+      "observed": {
+        "allele_frequencies": [
+          0.49764,
+          0.49942000000000003,
+          0.50068
+        ],
+        "even_frequency": 0.6287,
+        "pairwise_D": [
+          -0.0004713688000000382,
+          0.00033160479999999604,
+          0.0005203944000000127
+        ],
+        "third_central_moment": -0.032173259938431994
+      }
+    },
+    "even_linked": {
+      "counts": [
+        24911,
+        0,
+        0,
+        25131,
+        0,
+        25084,
+        24874,
+        0
+      ],
+      "exact": {
+        "allele_frequencies": [
+          0.5,
+          0.5,
+          0.5
+        ],
+        "even_frequency": 1.0,
+        "pairwise_D": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "third_central_moment": -0.125
+      },
+      "observed": {
+        "allele_frequencies": [
+          0.49958,
+          0.50005,
+          0.50215
+        ],
+        "even_frequency": 1.0,
+        "pairwise_D": [
+          -0.0010749790000000314,
+          -2.40970000000007e-05,
+          0.00020989249999997517
+        ],
+        "third_central_moment": -0.12499759939029999
+      }
+    },
+    "full_independent": {
+      "counts": [
+        12733,
+        12562,
+        12541,
+        12450,
+        12312,
+        12487,
+        12388,
+        12527
+      ],
+      "exact": {
+        "allele_frequencies": [
+          0.5,
+          0.5,
+          0.5
+        ],
+        "even_frequency": 0.5,
+        "pairwise_D": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "third_central_moment": 0.0
+      },
+      "observed": {
+        "allele_frequencies": [
+          0.49713999999999997,
+          0.49906,
+          0.50026
+        ],
+        "even_frequency": 0.50058,
+        "pairwise_D": [
+          0.0010473115999999894,
+          0.0014407435999999607,
+          0.00011024439999995916
+        ],
+        "third_central_moment": -0.00014360340203200053
+      }
+    },
+    "full_linked": {
+      "counts": [
+        12593,
+        12324,
+        12422,
+        12671,
+        12767,
+        12307,
+        12463,
+        12453
+      ],
+      "exact": {
+        "allele_frequencies": [
+          0.5,
+          0.5,
+          0.5
+        ],
+        "even_frequency": 0.5,
+        "pairwise_D": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "third_central_moment": 0.0
+      },
+      "observed": {
+        "allele_frequencies": [
+          0.4999,
+          0.50009,
+          0.49755
+        ],
+        "even_frequency": 0.50034,
+        "pairwise_D": [
+          -0.0008349910000000349,
+          -0.0011252450000000247,
+          0.0024202205000000143
+        ],
+        "third_central_moment": -8.67024558999941e-05
+      }
+    }
+  },
+  "n_per_arm": 100000,
+  "seed": 20261228
+}
