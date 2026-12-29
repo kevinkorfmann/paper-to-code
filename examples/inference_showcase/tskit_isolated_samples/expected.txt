@@ -1,0 +1,7 @@
+Python 3.12.16, tskit 1.0.3, NumPy 2.6.0
+isolated without mutation
+  genotypes missing=[1, 0, -1] filled=[1, 0, 0]
+  site diversity=0.666667 called pairs=1.000000 connected A+B=1.000000
+isolated with mutation
+  genotypes missing=[1, 0, 1] filled=[1, 0, 1]
+  site diversity=0.666667 called pairs=0.666667 connected A+B=1.000000
