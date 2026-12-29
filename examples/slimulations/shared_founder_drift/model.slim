@@ -1,0 +1,28 @@
+// Neutral haploid Wright-Fisher allele-count paths, two generations.
+initialize() {
+    if (!exists("COPIES")) defineConstant("COPIES", 20);
+    if (!exists("REPS")) defineConstant("REPS", 50000);
+    if (COPIES < 2 | COPIES > 1000 | COPIES != asInteger(COPIES))
+        stop("COPIES must be an integer in [2,1000]");
+    if (REPS < 1 | REPS > 200000 | REPS != asInteger(REPS))
+        stop("REPS must be an integer in [1,200000]");
+    initializeSLiMModelType("nonWF");
+    initializeMutationRate(0.0);
+    initializeMutationType("m1", 0.5, "f", 0.0);
+    initializeGenomicElementType("g1", m1, 1.0);
+    initializeGenomicElement(g1, 0, 0);
+    initializeRecombinationRate(0.0);
+}
+
+1 early() {
+    // The common root has exactly p=1/2. Both arms get two drift draws.
+    for (mode in c("shared", "independent")) {
+        founderA = rbinom(REPS, COPIES, 0.5);
+        founderB = (mode == "shared") ? founderA else rbinom(REPS, COPIES, 0.5);
+        a = rbinom(REPS, COPIES, founderA / COPIES);
+        b = rbinom(REPS, COPIES, founderB / COPIES);
+        catn("DATA," + mode + ",a," + paste(a, sep=","));
+        catn("DATA," + mode + ",b," + paste(b, sep=","));
+    }
+    sim.simulationFinished();
+}

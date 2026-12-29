@@ -1,0 +1,30 @@
+{
+  "copies": 20,
+  "replicates_per_arm": 50000,
+  "seed": 20261229,
+  "expected": {
+    "variance": 0.024375,
+    "shared_covariance": 0.0125,
+    "independent_covariance": 0.0,
+    "shared_mean_squared_difference": 0.02375,
+    "independent_mean_squared_difference": 0.04875
+  },
+  "observed": {
+    "shared": {
+      "mean_a": 0.501469,
+      "mean_b": 0.501101,
+      "variance_a": 0.024537,
+      "variance_b": 0.024357,
+      "covariance": 0.012516,
+      "mean_squared_difference": 0.023862
+    },
+    "independent": {
+      "mean_a": 0.499027,
+      "mean_b": 0.501192,
+      "variance_a": 0.024513,
+      "variance_b": 0.024239,
+      "covariance": -9.4e-05,
+      "mean_squared_difference": 0.048945
+    }
+  }
+}
