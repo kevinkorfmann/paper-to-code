@@ -1,0 +1,38 @@
+// Two equally contributing haploid marker alleles; one selection step and meiosis.
+// This is an Eidos count model, not an individual-based whole-genome simulation.
+initialize() {
+    if (!exists("DRAWS")) defineConstant("DRAWS", 100000);
+    if (DRAWS < 1 | DRAWS > 1000000 | DRAWS != asInteger(DRAWS))
+        stop("DRAWS must be an integer in [1,1000000]");
+    initializeSLiMModelType("nonWF");
+    initializeMutationRate(0.0);
+    initializeMutationType("m1", 0.5, "f", 0.0);
+    initializeGenomicElementType("g1", m1, 1.0);
+    initializeGenomicElement(g1, 0, 0);
+    initializeRecombinationRate(0.0);
+}
+
+1 early() {
+    // Equal frequencies of 00,01,10,11 before deterministic viability selection.
+    a = c(0,0,1,1);
+    b = c(0,1,0,1);
+    score = a+b;
+    for (mode in c("neutral", "stabilizing", "disruptive")) {
+        keep = 0:3;
+        if (mode == "stabilizing") keep = which(score == 1);
+        if (mode == "disruptive") keep = which(score != 1);
+        // Sample two homologs independently from the conditioned haplotype pool.
+        // First marker from the first draw; second marker switches with probability r.
+        for (r in c(0.0,0.5)) {
+            left = sample(keep, DRAWS, replace=T);
+            right = sample(keep, DRAWS, replace=T);
+            switch = rbinom(DRAWS, 1, r) == 1;
+            aa = a[left];
+            bb = b[ifelse(switch, right, left)];
+            counts = c(sum((aa==0)&(bb==0)), sum((aa==0)&(bb==1)),
+                       sum((aa==1)&(bb==0)), sum((aa==1)&(bb==1)));
+            catn("DATA,"+mode+","+r+","+paste(counts,sep=","));
+        }
+    }
+    sim.simulationFinished();
+}

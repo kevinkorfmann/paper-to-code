@@ -1,0 +1,151 @@
+{
+  "slim": "4.0.1",
+  "seed": 20261230,
+  "draws_per_arm": 100000,
+  "arms": [
+    {
+      "mode": "neutral",
+      "r": 0.0,
+      "counts": [
+        25111,
+        24936,
+        24917,
+        25036
+      ],
+      "observed": {
+        "pA": 0.49953,
+        "pB": 0.49972,
+        "D": 0.000735,
+        "genic_variance": 0.5,
+        "score_variance": 0.501469
+      },
+      "expected": {
+        "pA": 0.5,
+        "pB": 0.5,
+        "D": 0.0,
+        "genic_variance": 0.5,
+        "score_variance": 0.5
+      }
+    },
+    {
+      "mode": "neutral",
+      "r": 0.5,
+      "counts": [
+        25063,
+        24914,
+        25082,
+        24941
+      ],
+      "observed": {
+        "pA": 0.50023,
+        "pB": 0.49855,
+        "D": 2e-05,
+        "genic_variance": 0.499998,
+        "score_variance": 0.500039
+      },
+      "expected": {
+        "pA": 0.5,
+        "pB": 0.5,
+        "D": 0.0,
+        "genic_variance": 0.5,
+        "score_variance": 0.5
+      }
+    },
+    {
+      "mode": "stabilizing",
+      "r": 0.0,
+      "counts": [
+        0,
+        49729,
+        50271,
+        0
+      ],
+      "observed": {
+        "pA": 0.50271,
+        "pB": 0.49729,
+        "D": -0.249993,
+        "genic_variance": 0.499985,
+        "score_variance": 0.0
+      },
+      "expected": {
+        "pA": 0.5,
+        "pB": 0.5,
+        "D": -0.25,
+        "genic_variance": 0.5,
+        "score_variance": 0.0
+      }
+    },
+    {
+      "mode": "stabilizing",
+      "r": 0.5,
+      "counts": [
+        12445,
+        37425,
+        37470,
+        12660
+      ],
+      "observed": {
+        "pA": 0.5013,
+        "pB": 0.50085,
+        "D": -0.124476,
+        "genic_variance": 0.499998,
+        "score_variance": 0.251045
+      },
+      "expected": {
+        "pA": 0.5,
+        "pB": 0.5,
+        "D": -0.125,
+        "genic_variance": 0.5,
+        "score_variance": 0.25
+      }
+    },
+    {
+      "mode": "disruptive",
+      "r": 0.0,
+      "counts": [
+        50031,
+        0,
+        0,
+        49969
+      ],
+      "observed": {
+        "pA": 0.49969,
+        "pB": 0.49969,
+        "D": 0.25,
+        "genic_variance": 0.5,
+        "score_variance": 1.0
+      },
+      "expected": {
+        "pA": 0.5,
+        "pB": 0.5,
+        "D": 0.25,
+        "genic_variance": 0.5,
+        "score_variance": 1.0
+      }
+    },
+    {
+      "mode": "disruptive",
+      "r": 0.5,
+      "counts": [
+        37467,
+        12499,
+        12537,
+        37497
+      ],
+      "observed": {
+        "pA": 0.50034,
+        "pB": 0.49996,
+        "D": 0.12482,
+        "genic_variance": 0.5,
+        "score_variance": 0.74964
+      },
+      "expected": {
+        "pA": 0.5,
+        "pB": 0.5,
+        "D": 0.125,
+        "genic_variance": 0.5,
+        "score_variance": 0.75
+      }
+    }
+  ]
+}
