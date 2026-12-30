@@ -1,0 +1,8 @@
+coupled: haplotypes 00,01,10,11 = (6, 0, 0, 6); exact phased r^2=1.0000
+swapped: haplotypes 00,01,10,11 = (3, 3, 3, 3); exact phased r^2=0.0000
+dosage at both sites, both panels: (0, 2, 1, 1, 1, 1)
+PopLDdecay2 coupled: r^2=1.0000, distance=100 bp
+PopLDdecay2 swapped: r^2=0.0000, distance=100 bp
+PopLDdecay2 unphased: r^2=1.0000, distance=100 bp
+PopLDdecay2 bed_coupled: r^2=1.0000, distance=100 bp
+PopLDdecay2 bed_swapped: r^2=1.0000, distance=100 bp
